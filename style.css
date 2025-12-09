@@ -1,0 +1,272 @@
+/* --- ПЕРЕМЕННЫЕ И БАЗА --- */
+:root {
+    --bg-color: #050505;
+    --neon-green: #0f0;
+    --neon-pink: #f0f;
+    --neon-blue: #0ff;
+    --glass-bg: rgba(0, 20, 0, 0.7);
+    --border-color: rgba(0, 255, 0, 0.3);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    font-family: 'Share Tech Mono', monospace;
+    color: var(--neon-green);
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* Канвас на фон (Матрица) */
+#matrix-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    opacity: 0.8;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.6);
+    min-height: 100vh;
+    border-left: 1px solid var(--border-color);
+    border-right: 1px solid var(--border-color);
+}
+
+/* --- ЗАГОЛОВОК И ГЛИТЧ --- */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-top: 20px;
+}
+
+.glitch {
+    font-size: 3rem;
+    position: relative;
+    color: var(--neon-green);
+    text-shadow: 0 0 10px var(--neon-green);
+}
+
+.glitch::before, .glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: var(--bg-color);
+}
+
+.glitch::before {
+    left: 2px;
+    text-shadow: -1px 0 var(--neon-pink);
+    clip: rect(24px, 550px, 90px, 0);
+    animation: glitch-anim-1 2.5s infinite linear alternate-reverse;
+}
+
+.glitch::after {
+    left: -2px;
+    text-shadow: -1px 0 var(--neon-blue);
+    clip: rect(85px, 550px, 140px, 0);
+    animation: glitch-anim-2 3s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim-1 {
+    0% { clip: rect(20px, 9999px, 10px, 0); }
+    20% { clip: rect(60px, 9999px, 80px, 0); }
+    40% { clip: rect(10px, 9999px, 50px, 0); }
+    60% { clip: rect(80px, 9999px, 120px, 0); }
+    80% { clip: rect(30px, 9999px, 60px, 0); }
+    100% { clip: rect(70px, 9999px, 90px, 0); }
+}
+
+@keyframes glitch-anim-2 {
+    0% { clip: rect(90px, 9999px, 100px, 0); }
+    20% { clip: rect(10px, 9999px, 30px, 0); }
+    40% { clip: rect(50px, 9999px, 80px, 0); }
+    60% { clip: rect(20px, 9999px, 60px, 0); }
+    80% { clip: rect(70px, 9999px, 100px, 0); }
+    100% { clip: rect(30px, 9999px, 10px, 0); }
+}
+
+/* --- СТАТУС БАР --- */
+.status-bar {
+    border: 1px solid var(--neon-green);
+    padding: 10px;
+    margin-bottom: 40px;
+    display: flex;
+    justify-content: space-between;
+    background: rgba(0, 20, 0, 0.8);
+    box-shadow: 0 0 10px var(--neon-green);
+}
+
+.blink-text {
+    animation: blink 1s step-end infinite;
+    color: var(--neon-blue);
+}
+
+/* --- АРХИВНЫЕ ЗАПИСИ (Grid) --- */
+.archive-grid {
+    display: grid;
+    gap: 20px;
+}
+
+.archive-entry {
+    background: var(--glass-bg);
+    border: 1px solid var(--border-color);
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+}
+
+.archive-entry:hover {
+    border-color: var(--neon-pink);
+    box-shadow: 0 0 15px var(--neon-pink);
+    transform: scale(1.02);
+}
+
+.entry-header {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: var(--neon-blue);
+    text-shadow: 0 0 5px var(--neon-blue);
+}
+
+/* Линия сканирования */
+.archive-entry::after {
+    content: '';
+    position: absolute;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: linear-gradient(to bottom, transparent, rgba(255, 0, 255, 0.4), transparent);
+    transition: none;
+}
+
+.archive-entry:hover::after {
+    animation: scan 1.5s linear infinite;
+}
+
+@keyframes scan {
+    0% { top: -50%; }
+    100% { top: 150%; }
+}
+
+/* --- ФУТЕР И КУРСОР --- */
+footer {
+    margin-top: 50px;
+    border-top: 2px dashed var(--border-color);
+    padding-top: 20px;
+}
+
+.cursor {
+    display: inline-block;
+    width: 10px;
+    background-color: var(--neon-green);
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.copyright {
+    font-size: 0.8rem;
+    opacity: 0.7;
+    margin-top: 10px;
+    text-align: right;
+}
+
+/* --- МОДАЛЬНОЕ ОКНО --- */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background-color: #000;
+    border: 1px solid var(--neon-green);
+    box-shadow: 0 0 20px var(--neon-green), inset 0 0 10px rgba(0, 255, 0, 0.2);
+    width: 90%;
+    max-width: 600px;
+    padding: 2px;
+    position: relative;
+    animation: modalOpen 0.3s ease-out;
+}
+
+@keyframes modalOpen {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.modal-header {
+    background: var(--neon-green);
+    color: #000;
+    padding: 10px 15px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.1rem;
+}
+
+.close-btn {
+    cursor: pointer;
+    font-weight: bold;
+    transition: color 0.2s;
+}
+
+.close-btn:hover {
+    color: #fff;
+}
+
+.modal-body {
+    padding: 20px;
+    color: var(--neon-green);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 1rem;
+    line-height: 1.6;
+    border-top: 1px solid var(--neon-green);
+}
+
+.modal-footer {
+    padding: 10px 20px;
+    font-size: 0.8rem;
+    opacity: 0.7;
+    text-align: right;
+}
+
+/* --- АДАПТИВНОСТЬ --- */
+@media (max-width: 600px) {
+    .glitch { font-size: 2rem; }
+    .status-bar { flex-direction: column; text-align: center; }
+    .separator { display: none; }
+}

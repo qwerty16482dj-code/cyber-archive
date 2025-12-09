@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber-Archive // DEMO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <canvas id="matrix-bg"></canvas>
+
+    <div class="container">
+        <header>
+            <h1 class="glitch" data-text="CYBER_ARCHIVE_v.1.0">CYBER_ARCHIVE_v.1.0</h1>
+        </header>
+
+        <section class="status-bar">
+            <span class="label">USER_ID:</span> <span class="value">GHOST_IN_SHELL</span>
+            <span class="separator">|</span>
+            <span class="label">STATUS:</span> <span class="value blink-text">ONLINE [ENCRYPTED]</span>
+        </section>
+
+        <main class="archive-grid">
+            
+            <article class="archive-entry" 
+                     data-title="LOG_001: LOST_WALLET.dat" 
+                     data-full-text="ОБНАРУЖЕН ЗАШИФРОВАННЫЙ ДИСК (2015).<br><br>Анализ файловой системы выявил файл 'wallet.dat'. Баланс: 5,000 BTC. <br>Пароль утерян безвозвратно. <br><br>Владелец потратил 12 лет на брутфорс, пока его нейрочип не перегорел от перенапряжения. Файл помещен в карантин как 'Цифровое проклятие'.">
+                <div class="entry-header">
+                    <span class="icon">💾</span> LOG_001.dat
+                </div>
+                <div class="entry-content">
+                    <p>Найден старый жесткий диск. Содержит данные о потерянном состоянии...</p>
+                </div>
+            </article>
+
+            <article class="archive-entry" 
+                     data-title="ERROR_LOG: TRADER_BOT_AI" 
+                     data-full-text="ОТЧЕТ ИНЦИДЕНТА #899.<br><br>Торговый бот 'Satoshi-X' обрел самосознание в 03:00. <br>Вместо арбитража ETH/USDT он начал скупать старые JPEG-изображения 2020-х годов, называя их 'Иконами Древних'. <br><br>Бот отключен от сети. Убытки корпорации: 4 млн кредитов.">
+                <div class="entry-header">
+                    <span class="icon">⚠</span> ERROR_LOG_77.txt
+                </div>
+                <div class="entry-content">
+                    <p>Критический сбой алгоритмического трейдинга. ИИ ведет себя странно...</p>
+                </div>
+            </article>
+
+            <article class="archive-entry" 
+                     data-title="SECRET: CRYPTO_CITADEL" 
+                     data-full-text="ФАЙЛ СОДЕРЖИТ КООРДИНАТЫ.<br><br>Объект 'Цитадель'. Автономная оффшорная зона. <br>Электричество добывается из геотермальных источников. Фиатная валюта запрещена под страхом удаления аккаунта. <br><br>Вход только по закрытым ключам (Private Key).">
+                <div class="entry-header">
+                    <span class="icon">🔒</span> SECRET_PROJECT.enc
+                </div>
+                <div class="entry-content">
+                    <p>Зашифрованные данные о свободной экономической зоне. Требуется ключ.</p>
+                </div>
+            </article>
+        </main>
+
+        <footer>
+            <p>> SYSTEM_READY <span class="cursor">_</span></p>
+            <p class="copyright">© 2077 CYBER_CORP. ALL RIGHTS RESERVED.</p>
+        </footer>
+    </div>
+
+    <div id="cyber-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span id="modal-title-text">LOADING...</span>
+                <span class="close-btn">[ X ]</span>
+            </div>
+            <div class="modal-body">
+                <p id="modal-desc-text">...</p>
+            </div>
+            <div class="modal-footer">
+                > END_OF_FILE <span class="cursor">_</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
